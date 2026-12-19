@@ -44,7 +44,7 @@ ip -n "$NS" addr add "$VETH1_ADDR" dev "$VETH1"
 ip -n "$NS" link set "$VETH1" up
 ip -n "$NS" link set lo up
 
-ip -n "$NS" tuntap add dev tun0 mode tun
+ip -n "$NS" tuntap add dev tun0 mode tun user "$USER"
 ip -n "$NS" addr add 10.0.0.1/24 dev tun0
 ip -n "$NS" link set tun0 up
 ip -n "$NS" route add default via 10.0.0.1 dev tun0
